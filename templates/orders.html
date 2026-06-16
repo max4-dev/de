@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}
+Заказы
+{% endblock %}
+
+{% block content %}
+
+<h1>
+Список заказов
+</h1>
+
+{% if session.role == "admin" %}
+
+<p>
+    <a href="/orders/create">
+        Добавить заказ
+    </a>
+</p>
+
+{% endif %}
+
+<table border="1">
+
+<tr>
+    <th>Артикул</th>
+    <th>Статус</th>
+    <th>Клиент</th>
+    <th>Пункт выдачи</th>
+    <th>Дата заказа</th>
+    <th>Дата выдачи</th>
+
+    {% if session.role == "admin" %}
+    <th>Действия</th>
+    {% endif %}
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+    <td>
+        {{ order.article }}
+    </td>
+
+    <td>
+        {{ order.status.value }}
+    </td>
+
+    <td>
+        {{ order.user.full_name }}
+    </td>
+
+    <td>
+        {{ order.pickup_point.address }}
+    </td>
+
+    <td>
+        {{ order.order_date }}
+    </td>
+
+    <td>
+        {{ order.delivery_date }}
+    </td>
+
+    {% if session.role == "admin" %}
+
+    <td>
+
+        <a
+        href="/orders/{{ order.id }}/edit"
+        >
+            Изменить
+        </a>
+
+        <a
+        href="/orders/{{ order.id }}/delete"
+        >
+            Удалить
+        </a>
+
+    </td>
+
+    {% endif %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

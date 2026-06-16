@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}
+Товары
+{% endblock %}
+
+{% block content %}
+
+<h1>Список товаров</h1>
+
+{% if session.role in ["manager", "admin"] %}
+
+<form method="get">
+
+    <input
+        id="search"
+        name="search"
+        value="{{ search }}"
+        placeholder="Поиск"
+    >
+
+    <select
+        name="discount"
+        onchange="this.form.submit()"
+    >
+        <option value="">
+            Все диапазоны
+        </option>
+
+        <option
+            value="0-12.99"
+            {% if discount=="0-12.99" %}
+            selected
+            {% endif %}
+        >
+            0-12.99%
+        </option>
+
+        <option
+            value="13-16.99"
+            {% if discount=="13-16.99" %}
+            selected
+            {% endif %}
+        >
+            13-16.99%
+        </option>
+
+        <option
+            value="17+"
+            {% if discount=="17+" %}
+            selected
+            {% endif %}
+        >
+            17%+
+        </option>
+
+    </select>
+
+    <select
+        name="sort"
+        onchange="this.form.submit()"
+    >
+
+        <option value="">
+            Без сортировки
+        </option>
+
+        <option value="price_asc">
+            Цена ↑
+        </option>
+
+        <option value="price_desc">
+            Цена ↓
+        </option>
+
+        <option value="count_asc">
+            Остаток ↑
+        </option>
+
+        <option value="count_desc">
+            Остаток ↓
+        </option>
+
+    </select>
+
+</form>
+
+{% endif %}
+
+{% if session.role == "admin" %}
+
+<p>
+    <a href="/products/create">
+        Добавить товар
+    </a>
+</p>
+
+{% endif %}
+
+{% for product in products %}
+
+<div
+style="
+margin-bottom:20px;
+padding:10px;
+border:1px solid #000;
+"
+>
+
+<img
+src="/static/{{ product.image_path or 'picture.png' }}"
+width="150"
+>
+
+<h3>
+{{ product.name }}
+</h3>
+
+<p>
+{{ product.category.name }}
+</p>
+
+<p>
+{{ product.description }}
+</p>
+
+<p>
+Производитель:
+{{ product.manufacturer.name }}
+</p>
+
+<p>
+Поставщик:
+{{ product.supplier.name }}
+</p>
+
+<p>
+
+{% if product.discount_percent > 0 %}
+
+<s style="color:red">
+{{ product.price }}
+</s>
+
+{{ (
+product.price *
+(100-product.discount_percent)
+/
+100
+)|round(2) }}
+
+{% else %}
+
+{{ product.price }}
+
+{% endif %}
+
+</p>
+
+<p>
+{{ product.unit.name }}
+</p>
+
+<p>
+Остаток:
+{{ product.stock_quantity }}
+</p>
+
+<p>
+Скидка:
+{{ product.discount_percent }}%
+</p>
+
+{% if session.role == "admin" %}
+
+<a
+href="/products/{{ product.id }}/edit"
+>
+Изменить
+</a>
+
+<a
+href="/products/{{ product.id }}/delete"
+>
+Удалить
+</a>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<script>
+
+const searchInput =
+document.getElementById(
+    "search"
+)
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "input",
+        function() {
+
+            this.form.submit()
+
+        }
+    )
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% block title %}
+        {% endblock %}
+    </title>
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+<body>
+
+{% if session.get("role") %}
+
+<div>
+
+    <span>
+        {{ session["full_name"] }}
+    </span>
+
+    <a href="/products">
+        Товары
+    </a>
+
+    {% if session["role"] in ["manager", "admin"] %}
+        <a href="/orders">
+            Заказы
+        </a>
+    {% endif %}
+
+    <a href="/logout">
+        Выход
+    </a>
+
+</div>
+
+<hr>
+
+{% endif %}
+
+{% with messages =
+get_flashed_messages() %}
+
+{% for message in messages %}
+
+<p>
+    {{ message }}
+</p>
+
+{% endfor %}
+
+{% endwith %}
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

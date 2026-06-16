@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}
+Заказ
+{% endblock %}
+
+{% block content %}
+
+<h1>
+
+{% if order %}
+Редактирование заказа
+{% else %}
+Добавление заказа
+{% endif %}
+
+</h1>
+
+<form method="post">
+
+    <input
+        name="article"
+        placeholder="Артикул"
+        value="{{ order.article if order }}"
+        required
+    >
+
+    <select name="status">
+
+        {% for status in statuses %}
+
+        <option
+            value="{{ status.name }}"
+            {% if order and order.status == status %}
+            selected
+            {% endif %}
+        >
+            {{ status.value }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <input
+        type="date"
+        name="order_date"
+        value="{{ order.order_date if order }}"
+        required
+    >
+
+    <input
+        type="date"
+        name="delivery_date"
+        value="{{ order.delivery_date if order }}"
+    >
+
+    <select
+        name="user_id"
+    >
+
+        {% for user in users %}
+
+        <option
+            value="{{ user.id }}"
+            {% if order and order.user_id == user.id %}
+            selected
+            {% endif %}
+        >
+            {{ user.full_name }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <select
+        name="pickup_point_id"
+    >
+
+        {% for point in pickup_points %}
+
+        <option
+            value="{{ point.id }}"
+            {% if order and order.pickup_point_id == point.id %}
+            selected
+            {% endif %}
+        >
+            {{ point.address }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">
+        Сохранить
+    </button>
+
+</form>
+
+{% endblock %}

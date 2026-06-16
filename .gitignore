@@ -1,0 +1,26 @@
+# env
+.venv/
+venv/
+env/
+
+# python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# database
+*.db
+
+# logs
+*.log
+
+# ide
+.vscode/
+.idea/
+
+# system
+.DS_Store
+Thumbs.db
+
+# uploads (по желанию)
+static/images/products/*

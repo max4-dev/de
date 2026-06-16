@@ -1,0 +1,90 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UML">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- USER -->
+        <mxCell id="user" value="User&#xa;----&#xa;id&#xa;full_name&#xa;login&#xa;password_hash&#xa;role" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="180" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- PRODUCT -->
+        <mxCell id="product" value="Product&#xa;----&#xa;id&#xa;article&#xa;name&#xa;price&#xa;stock&#xa;discount" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="200" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- CATEGORY -->
+        <mxCell id="category" value="Category&#xa;id&#xa;name" style="rounded=1;fillColor=#FFF3E0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="240" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- SUPPLIER -->
+        <mxCell id="supplier" value="Supplier&#xa;id&#xa;name" style="rounded=1;fillColor=#FFF3E0;" vertex="1" parent="1">
+          <mxGeometry x="500" y="240" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- MANUFACTURER -->
+        <mxCell id="manufacturer" value="Manufacturer&#xa;id&#xa;name" style="rounded=1;fillColor=#FFF3E0;" vertex="1" parent="1">
+          <mxGeometry x="700" y="240" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- UNIT -->
+        <mxCell id="unit" value="Unit&#xa;id&#xa;name" style="rounded=1;fillColor=#FFF3E0;" vertex="1" parent="1">
+          <mxGeometry x="900" y="240" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- ORDER -->
+        <mxCell id="order" value="Order&#xa;----&#xa;id&#xa;article&#xa;status&#xa;order_date&#xa;delivery_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="200" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- ORDER ITEM -->
+        <mxCell id="order_item" value="OrderItem&#xa;id&#xa;quantity" style="rounded=1;fillColor=#FCE4EC;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- PICKUP POINT -->
+        <mxCell id="pickup" value="PickUpPoint&#xa;id&#xa;address" style="rounded=1;fillColor=#E0F7FA;" vertex="1" parent="1">
+          <mxGeometry x="500" y="450" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- RELATIONS -->
+
+        <mxCell id="e1" edge="1" parent="1" source="user" target="order" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" edge="1" parent="1" source="order" target="order_item" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" edge="1" parent="1" source="product" target="order_item" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" edge="1" parent="1" source="category" target="product" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" edge="1" parent="1" source="supplier" target="product" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" edge="1" parent="1" source="manufacturer" target="product" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" edge="1" parent="1" source="unit" target="product" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e8" edge="1" parent="1" source="pickup" target="order" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
